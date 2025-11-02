@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexora - Beginner Home</title>
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-content">
+            <h1>Flexora.</h1>
+            <p>Built by effort, powered by you.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Profile Card -->
+        <section class="profile-card">
+            <h2>Welcome back!</h2>
+            <div class="profile-details">
+                <div>Name: <span id="user-name">-</span></div>
+                <div>Age: <span id="user-age">-</span></div>
+                <div>Height: <span id="user-height">-</span></div>
+                <div>Weight: <span id="user-weight">-</span></div>
+                <div>Fitness Level: <span>Beginner</span></div>
+            </div>
+            <div class="button-group">
+                <button id="add-progress-btn" class="add-progress-button">Add Progress</button>
+                <button id="clear-data-btn" class="clear-data-button">Clear Data</button>
+                <button id="sort-data-btn" class="sort-data-button">Sort Data</button>
+                <button id="quit-btn" class="quit-button">Quit</button>
+                <button id="workout-plan-btn" class="workout-plan-button">Workout Plan</button>
+            </div>
+        </section>
+
+        <!-- Fitness Tracking Cards -->
+        <section class="charts-section">
+            <!-- Calories Card -->
+            <div class="chart-card">
+                <h3>Calories</h3>
+                <div class="toggle-buttons">
+                    <button class="active" data-period="day">Day</button>
+                    <button data-period="month">Month</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="calories-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Protein Intake Card -->
+            <div class="chart-card">
+                <h3>Protein Intake</h3>
+                <div class="toggle-buttons">
+                    <button class="active" data-period="day">Day</button>
+                    <button data-period="month">Month</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="protein-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Carbohydrates Card -->
+            <div class="chart-card">
+                <h3>Carbohydrates</h3>
+                <div class="toggle-buttons">
+                    <button class="active" data-period="day">Day</button>
+                    <button data-period="month">Month</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="carbs-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Fats Card -->
+            <div class="chart-card">
+                <h3>Fats</h3>
+                <div class="toggle-buttons">
+                    <button class="active" data-period="day">Day</button>
+                    <button data-period="month">Month</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="fats-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Weight Tracking Card -->
+            <div class="chart-card">
+                <h3>Weight</h3>
+                <div class="toggle-buttons">
+                    <button class="active" data-period="day">Day</button>
+                    <button data-period="month">Month</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="weight-chart"></canvas>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Progress Modal -->
+    <div id="progress-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Add Today's Progress</h3>
+            <form id="progress-form">
+                <div class="form-group">
+                    <label for="calories-input">Calories (kcal)</label>
+                    <input type="number" id="calories-input" placeholder="e.g., 2000" required>
+                </div>
+                <div class="form-group">
+                    <label for="protein-input">Protein Intake (g)</label>
+                    <input type="number" id="protein-input" placeholder="e.g., 150" required>
+                </div>
+                <div class="form-group">
+                    <label for="carbs-input">Carbohydrates (g)</label>
+                    <input type="number" id="carbs-input" placeholder="e.g., 250" required>
+                </div>
+                <div class="form-group">
+                    <label for="fats-input">Fats Burnt (g)</label>
+                    <input type="number" id="fats-input" placeholder="e.g., 80" required>
+                </div>
+                <div class="form-group" id="weight-group" style="display: none;">
+                    <label for="weight-input">Weight (kg) - Weekly Update</label>
+                    <input type="number" id="weight-input" placeholder="e.g., 70.5" step="0.1">
+                </div>
+                <button type="submit" class="submit-btn">Save Progress</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Clear Data Modal -->
+    <div id="clear-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-clear-modal">&times;</span>
+            <h3>Clear Data</h3>
+            <p>Choose what data you want to clear:</p>
+            <div class="clear-options">
+                <button id="clear-today-btn" class="clear-option-btn">Clear Today's Data</button>
+                <button id="clear-month-btn" class="clear-option-btn">Clear Monthly Data</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sort Data Modal -->
+    <div id="sort-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-sort-modal">&times;</span>
+            <h3>Sort Data by Date Range</h3>
+            <form id="sort-form">
+                <div class="form-group">
+                    <label for="sort-from-date">From Date</label>
+                    <input type="date" id="sort-from-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="sort-to-date">To Date</label>
+                    <input type="date" id="sort-to-date" required>
+                </div>
+                <button type="submit" class="submit-btn">Apply Sort</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Quit Modal -->
+    <div id="quit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-quit-modal">&times;</span>
+            <h3>Quit Flexora</h3>
+            <p>Are you sure you want to quit? This will permanently delete all your data and reset you as a new user.</p>
+            <div class="quit-options">
+                <button id="confirm-quit-btn" class="quit-confirm-btn">Yes, Quit</button>
+                <button id="cancel-quit-btn" class="quit-cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>developed by <a href="http://www.yochan.site" target="_blank">yochan</a> inspired by <a id="viggu-link" href="#">Viggu bhai</a></p>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="home.js"></script>
+</body>
+</html>

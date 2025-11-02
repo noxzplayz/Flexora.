@@ -1,0 +1,504 @@
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== Body ===== */
+body {
+  background-color: #ffffff;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+header {
+  width: 100%;
+  background: #000;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+header h1 {
+  color: #ffd84d;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+header p {
+  color: #ffd84d;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ===== Profile Section ===== */
+.profile-card {
+  width: 90%;
+  max-width: 900px;
+  background: #fff;
+  border: 2px solid #ffd84d;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.profile-card h2 {
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 1rem;
+}
+
+.profile-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.profile-details span {
+  color: #ffd84d;
+  font-weight: 600;
+}
+
+/* ===== Button Group ===== */
+.button-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* ===== Add Progress Button ===== */
+.add-progress-button {
+  background-color: #FFD84D;
+  color: #000000;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  max-width: 200px;
+  flex: 1;
+}
+
+.add-progress-button:hover {
+  background-color: #e6c23a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 216, 77, 0.3);
+}
+
+/* ===== Clear Data Button ===== */
+.clear-data-button {
+  background-color: #dc3545;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  max-width: 200px;
+  flex: 1;
+}
+
+.clear-data-button:hover {
+  background-color: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* ===== Sort Data Button ===== */
+.sort-data-button {
+  background-color: #17a2b8;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  max-width: 200px;
+  flex: 1;
+}
+
+.sort-data-button:hover {
+  background-color: #138496;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(23, 162, 184, 0.3);
+}
+
+/* ===== Quit Button ===== */
+.quit-button {
+  background-color: #6c757d;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  max-width: 200px;
+  flex: 1;
+}
+
+.quit-button:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+/* ===== Workout Plan Button ===== */
+.workout-plan-button {
+  background-color: #28a745;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  max-width: 200px;
+  flex: 1;
+}
+
+.workout-plan-button:hover {
+  background-color: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(40, 167, 69, 0.3);
+}
+
+/* ===== Charts Container ===== */
+.charts-section {
+  width: 95%;
+  max-width: 1200px;
+  margin: 2rem auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+}
+
+/* ===== Chart Card ===== */
+.chart-card {
+  background: #fff;
+  border: 2px solid #ffd84d;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.chart-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.chart-card h3 {
+  text-align: center;
+  color: #222;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+/* ===== Toggle Buttons ===== */
+.toggle-buttons {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+  background: #f3f3f3;
+  border-radius: 12px;
+  overflow: hidden;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.toggle-buttons button {
+  border: none;
+  outline: none;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  transition: all 0.3s ease;
+  color: #333;
+}
+
+.toggle-buttons button.active {
+  background: #ffd84d;
+  color: #000;
+  border-radius: 12px;
+}
+
+/* ===== Chart Canvas ===== */
+.chart-container {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ===== Modal Styles ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 10% auto;
+  padding: 2rem;
+  border: 2px solid #ffd84d;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.close-modal, .close-clear-modal, .close-sort-modal, .close-quit-modal {
+  color: #666;
+  float: right;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: -10px;
+}
+
+.close-modal:hover, .close-clear-modal:hover, .close-sort-modal:hover, .close-quit-modal:hover {
+  color: #000;
+}
+
+.modal-content h3 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #222;
+  font-weight: 700;
+}
+
+/* ===== Form Styles ===== */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ffd84d;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #000;
+}
+
+.submit-btn {
+  width: 100%;
+  background-color: #ffd84d;
+  color: #000;
+  border: none;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #e6c23a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 216, 77, 0.3);
+}
+
+/* ===== Clear Options ===== */
+.clear-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 1.5rem;
+}
+
+.clear-option-btn {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.clear-option-btn:hover {
+  background-color: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+/* ===== Quit Options ===== */
+.quit-options {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.quit-confirm-btn {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quit-confirm-btn:hover {
+  background-color: #c82333;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(220, 53, 69, 0.3);
+}
+
+.quit-cancel-btn {
+  background-color: #6c757d;
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quit-cancel-btn:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+/* ===== Responsive Fixes ===== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .profile-card {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .charts-section {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .chart-container {
+    height: 180px;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .add-progress-button, .clear-data-button, .sort-data-button, .quit-button, .workout-plan-button {
+    max-width: none;
+  }
+
+  .quit-options {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 450px) {
+  .profile-details {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== Modal Responsive ===== */
+@media (max-width: 600px) {
+  .modal-content {
+    margin: 5% auto;
+    padding: 1.5rem;
+  }
+
+  .modal-content h3 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: #000000;
+  color: #FFD84D;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+footer a {
+  color: #FFD84D;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #ffffff;
+}

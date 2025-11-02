@@ -1,0 +1,279 @@
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== Body ===== */
+body {
+  background-color: #ffffff;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+header {
+  width: 100%;
+  background: #000;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+header h1 {
+  color: #ffd84d;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+header p {
+  color: #ffd84d;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ===== Back Button ===== */
+.back-button-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 1rem auto;
+  text-align: left;
+}
+
+.back-button {
+  background-color: #6c757d;
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #5a6268;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+/* ===== Main Content ===== */
+main {
+  width: 95%;
+  max-width: 1200px;
+  padding: 2rem 0;
+}
+
+/* ===== Workout Section ===== */
+.workout-section {
+  background: #fff;
+  border: 2px solid #ffd84d;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.workout-section h2 {
+  text-align: center;
+  color: #222;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+}
+
+.workout-intro {
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+/* ===== Workout Grid ===== */
+.workout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+/* ===== Workout Card ===== */
+.workout-card {
+  background: #f9f9f9;
+  border: 2px solid #ffd84d;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.workout-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  border-color: #e6c23a;
+}
+
+.workout-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.workout-card h3 {
+  color: #222;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.workout-card p {
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.workout-details {
+  display: flex;
+  justify-content: space-around;
+  background: #ffd84d;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin-top: 1rem;
+}
+
+.workout-details span {
+  font-weight: 600;
+  color: #000;
+  font-size: 0.9rem;
+}
+
+/* ===== Tutorial Image ===== */
+.tutorial-image {
+  margin-top: 1rem;
+  text-align: center;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8f9fa;
+  border: 2px dashed #ddd;
+  border-radius: 8px;
+}
+
+.exercise-img {
+  max-width: 100%;
+  max-height: 140px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Workout Tips ===== */
+.workout-tips {
+  background: #f8f9fa;
+  border: 2px solid #ffd84d;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.workout-tips h3 {
+  color: #222;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.workout-tips ul {
+  list-style: none;
+  padding: 0;
+}
+
+.workout-tips li {
+  color: #555;
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem;
+  position: relative;
+  line-height: 1.6;
+}
+
+.workout-tips li::before {
+  content: "✓";
+  color: #28a745;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .workout-section {
+    padding: 1.5rem;
+  }
+
+  .workout-section h2 {
+    font-size: 1.6rem;
+  }
+
+  .workout-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .workout-card {
+    padding: 1rem;
+  }
+
+  .workout-icon {
+    font-size: 2.5rem;
+  }
+
+  .workout-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .workout-details {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tutorial-image {
+    min-height: 120px;
+  }
+
+  .exercise-img {
+    max-height: 110px;
+  }
+
+  .workout-tips {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .workout-section {
+    padding: 1rem;
+  }
+
+  .workout-intro {
+    font-size: 1rem;
+  }
+
+  .workout-card p {
+    font-size: 0.9rem;
+  }
+
+  .workout-tips li {
+    font-size: 0.9rem;
+  }
+}
